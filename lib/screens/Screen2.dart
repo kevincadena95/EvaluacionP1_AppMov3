@@ -1,5 +1,5 @@
-import 'dart:nativewrappers/_internal/vm/lib/ffi_native_type_patch.dart';
 
+import 'package:evaluacionp1_appmov3/navigations/MyDrawer.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -11,10 +11,13 @@ class Ejercicio2 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return Scaffold(
+      drawer: MyDrawer(),
+      appBar: AppBar(title: Text("Ventana 2")),
+      body: formulario(context),
+    );
   }
 }
-
 Widget formulario(context) {
   TextEditingController _salarioBM = TextEditingController();
   TextEditingController _pais = TextEditingController();
