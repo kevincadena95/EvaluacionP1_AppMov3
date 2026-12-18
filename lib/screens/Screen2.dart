@@ -42,7 +42,7 @@ Widget formulario(context) {
         ),
 
         ElevatedButton(
-          onPressed: () => calcular(_salarioBM.text="", _pais.text="", context),
+          onPressed: () => calcular(_salarioBM.text, _pais.text, context),
           child: Text("Calcular"),
         ),
       ],
@@ -69,7 +69,6 @@ void calcular(salarioBM, pais, context) {
   double baseImponible = bruto - seguroSocial;
 
   double impuesto = 0;
-
   if (baseImponible <= 1000) {
     impuesto = 0;
   } else if (baseImponible <= 3000) {
