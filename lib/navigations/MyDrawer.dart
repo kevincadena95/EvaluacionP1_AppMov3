@@ -1,5 +1,6 @@
 import 'package:evaluacionp1_appmov3/screens/Screen1.dart';
 import 'package:evaluacionp1_appmov3/screens/Screen2.dart';
+import 'package:evaluacionp1_appmov3/screens/Screen3.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MyDrawer extends StatelessWidget {
@@ -73,7 +74,7 @@ class MyDrawer extends StatelessWidget {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => Ejercicio1()),
+                MaterialPageRoute(builder: (context) => Ejercicio3()),
               );
             },
           ),

@@ -56,13 +56,13 @@ void calcular(salarioBM, pais, context) {
 
   double seguroSocial = 0;
 
-  if (pais.toLowerCase() == "España") {
+  if (paisSelec.toLowerCase() == "España") {
     seguroSocial = 0.06;
-  } else if (pais.toLowerCase() == "México") {
+  } else if (paisSelec.toLowerCase() == "México") {
     seguroSocial = 0.03;
-  } else if (pais.toLowerCase() == "Argentina ") {
+  } else if (paisSelec.toLowerCase() == "Argentina ") {
     seguroSocial = 0.11;
-  } else if (pais.toLowerCase() == "Colombia ") {
+  } else if (paisSelec.toLowerCase() == "Colombia ") {
     seguroSocial = 0.08;
   }
 
