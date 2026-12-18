@@ -87,13 +87,13 @@ return SingleChildScrollView(
 
         ElevatedButton(
           onPressed: () => calcular(
-            _distancia.text,
-            _eficiencia.text,
-            _precioLitro.text,
-            _nPeajes.text,
-            _cPeajes.text,
-            _npasajeros.text,
-            _idayvuelta.text,
+            _distancia.text="",
+            _eficiencia.text="",
+            _precioLitro.text="",
+            _nPeajes.text="",
+            _cPeajes.text="",
+            _npasajeros.text="",
+            _idayvuelta.text="",
             context,
           ),
           child: Text("Calcular"),
@@ -131,7 +131,7 @@ showDialog(
     builder: (context) => AlertDialog(
       title: const Text("Total"),
       content: Text(
-        "Litros: \$${litros} \nCosto de combustible: \$${costoCombus} \nCosto de peajes: \$${costoPeajes} \nCosto Total: \$${costoTotal} \nCuota por persona.  \$${cuota}"
+        "Litros: \$${litros} \nCosto de combustible: \$${costoCombus.toStringAsFixed(2)} \nCosto de peajes: \$${costoPeajes.toStringAsFixed(2)} \nCosto Total: \$${costoTotal.toStringAsFixed(2)} \nCuota por persona.  \$${cuota.toStringAsFixed(2)}"
       ),
     ),
   );

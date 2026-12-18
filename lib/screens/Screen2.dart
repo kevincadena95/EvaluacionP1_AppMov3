@@ -42,7 +42,7 @@ Widget formulario(context) {
         ),
 
         ElevatedButton(
-          onPressed: () => calcular(_salarioBM.text, _pais.text, context),
+          onPressed: () => calcular(_salarioBM.text="", _pais.text="", context),
           child: Text("Calcular"),
         ),
       ],
@@ -85,7 +85,7 @@ void calcular(salarioBM, pais, context) {
     builder: (context) => AlertDialog(
       title: const Text("Total"),
       content: Text(
-        "Seguro social: \$${seguroSocial} \nBase imponible: \$${baseImponible} \nImpuesto: \$${impuesto} \nSalario Neto: \$${neto}",
+        "Seguro social: \$${seguroSocial.toStringAsFixed(2)} \nBase imponible: \$${baseImponible.toStringAsFixed(2)} \nImpuesto: \$${impuesto.toStringAsFixed(2)} \nSalario Neto: \$${neto.toStringAsFixed(2)}",
       ),
     ),
   );
