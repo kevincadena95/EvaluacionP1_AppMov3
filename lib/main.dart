@@ -28,7 +28,7 @@ class Cuerpo extends StatelessWidget {
       ),
       drawer: MyDrawer(),
       body: Center(
-        child: Text("Pantalla principal"),
+        child: Text("Inicio"),
       ),
     );
   }

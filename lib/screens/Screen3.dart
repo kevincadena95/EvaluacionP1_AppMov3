@@ -40,10 +40,9 @@ Widget lista() {
   return FutureBuilder(
     future: leerPeliculas(url),
     builder: (context, snapshot) {
-      if (snapshot.hasData) {
-        
-        final data = snapshot.data!;
 
+      if (snapshot.hasData) {
+        final data = snapshot.data!;
         data.sort(
               (a, b) =>
                   (b['valoracion'] as num).compareTo(a['valoracion'] as num),

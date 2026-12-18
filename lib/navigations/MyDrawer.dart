@@ -1,16 +1,10 @@
-import 'package:evaluacionp1_appmov3/main.dart';
 import 'package:evaluacionp1_appmov3/screens/Screen1.dart';
 import 'package:evaluacionp1_appmov3/screens/Screen2.dart';
-
-import 'package:evaluacionp1_appmov3/screens/Screen3.dart';
 import 'package:material_ui/material_ui.dart';
-
-void main() {
-  return runApp(MyDrawer());
-}
 
 class MyDrawer extends StatelessWidget {
   const MyDrawer({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Drawer(
@@ -19,9 +13,30 @@ class MyDrawer extends StatelessWidget {
           DrawerHeader(
             child: Column(
               children: [
-                
-                Text("Seleccione el Ejercicio"),
-                
+                Text("¡Bienvenido!"),
+
+                IconButton(
+                  icon: Icon(Icons.info),
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) => AlertDialog(
+                        title: Text("Ejercicios de Programación"),
+                        content: Text(
+                          "Programador: Kevin Cadena\nCarrera: Desarrollo de Software \n Insituto: ITSQMET",
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: Text("Cerrar"),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+
+                Image.asset('lib/assets/images/imagen.png', width: 100),
               ],
             ),
           ),
@@ -29,10 +44,7 @@ class MyDrawer extends StatelessWidget {
           ListTile(
             title: Text("Home"),
             onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => AppNav()),
-              );
+              Navigator.popUntil(context, (route) => route.isFirst);
             },
           ),
 
@@ -61,7 +73,7 @@ class MyDrawer extends StatelessWidget {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => Ejercicio3()),
+                MaterialPageRoute(builder: (context) => Ejercicio1()),
               );
             },
           ),
