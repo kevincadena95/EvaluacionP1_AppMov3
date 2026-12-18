@@ -1,0 +1,89 @@
+import 'dart:nativewrappers/_internal/vm/lib/ffi_native_type_patch.dart';
+
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  runApp(MaterialApp(home: Ejercicio2()));
+}
+
+class Ejercicio2 extends StatelessWidget {
+  const Ejercicio2({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container();
+  }
+}
+
+Widget formulario(context) {
+  TextEditingController _salarioBM = TextEditingController();
+  TextEditingController _pais = TextEditingController();
+
+  return SingleChildScrollView(
+    child: Column(
+      children: [
+        Text(
+          "Calcular el salario neto mensual aplicando seguro social según el país y un impuesto por tramos.",
+        ),
+
+        TextField(
+          controller: _salarioBM,
+          decoration: InputDecoration(
+            labelText: "Ingrese el salario bruto mensual",
+          ),
+        ),
+
+        TextField(
+          controller: _pais,
+          decoration: InputDecoration(labelText: "Ingrese el pais"),
+        ),
+
+        ElevatedButton(
+          onPressed: () => calcular(_salarioBM.text, _pais.text, context),
+          child: Text("Calcular"),
+        ),
+      ],
+    ),
+  );
+}
+
+void calcular(salarioBM, pais, context) {
+  double bruto = double.parse(salarioBM);
+  String paisSelec = pais;
+
+  double seguroSocial = 0;
+
+  if (pais.toLowerCase() == "España") {
+    seguroSocial = 0.06;
+  } else if (pais.toLowerCase() == "México") {
+    seguroSocial = 0.03;
+  } else if (pais.toLowerCase() == "Argentina ") {
+    seguroSocial = 0.11;
+  } else if (pais.toLowerCase() == "Colombia ") {
+    seguroSocial = 0.08;
+  }
+
+  double baseImponible = bruto - seguroSocial;
+
+  double impuesto = 0;
+
+  if (baseImponible <= 1000) {
+    impuesto = 0;
+  } else if (baseImponible <= 3000) {
+    impuesto = (baseImponible - 1000) * 0.10;
+  } else {
+    impuesto = 200 + (baseImponible - 3000) * 0.20;
+  }
+
+  double neto = bruto - seguroSocial - impuesto;
+
+  showDialog(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text("Total"),
+      content: Text(
+        "Seguro social: \$${seguroSocial} \nBase imponible: \$${baseImponible} \nImpuesto: \$${impuesto} \nSalario Neto: \$${neto}",
+      ),
+    ),
+  );
+}
